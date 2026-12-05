@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory text-charcoal font-sans antialiased; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-serif font-normal; letter-spacing: -0.01em; }
+  ::selection { background: #76ABAE; color: #303841; }
+  :focus-visible { outline: 2px solid #FF5722; outline-offset: 3px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-label; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-orange text-white hover:bg-charcoal hover:shadow-lg; }
+  .btn-dark { @apply btn bg-charcoal text-ivory hover:bg-orange hover:text-white; }
+  .btn-outline { @apply btn border border-charcoal/30 text-charcoal hover:border-charcoal hover:bg-charcoal hover:text-ivory; }
+  .btn-outline-light { @apply btn border border-ivory/50 text-ivory hover:border-ivory hover:bg-ivory hover:text-charcoal; }
+  .field { @apply w-full rounded-xl border border-charcoal/15 bg-white/70 px-4 py-3.5 text-[15px] text-charcoal placeholder:text-charcoal/45 transition focus:border-teal focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal/40; }
+  .section { @apply py-20 sm:py-24 lg:py-32; }
+}
