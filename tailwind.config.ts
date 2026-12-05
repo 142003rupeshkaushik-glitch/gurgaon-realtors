@@ -16,6 +16,8 @@ const config: Config = {
       },
       maxWidth: { site: "1360px" },
       letterSpacing: { label: "0.22em" },
+      keyframes: { marquee: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } } },
+      animation: { marquee: "marquee 38s linear infinite" },
     },
   },
   plugins: [],

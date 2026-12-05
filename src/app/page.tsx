@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Ticker from "@/components/Ticker";
 import PropertyCategories from "@/components/PropertyCategories";
 import Services from "@/components/Services";
 import About from "@/components/About";
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Ticker />
       <PropertyCategories />
       <Services />
       <About />

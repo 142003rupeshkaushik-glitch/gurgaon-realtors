@@ -52,7 +52,7 @@ export function CategoryTiles({ active, compact = false }: { active?: string; co
 
 export default function PropertyCategories() {
   return (
-    <section id="properties" aria-labelledby="categories-title" className="pb-20 pt-24 sm:pb-24 lg:pb-32">
+    <section id="properties" aria-labelledby="categories-title" className="pb-20 sm:pb-24 lg:pb-32">
       <div className="relative isolate overflow-hidden bg-charcoal pb-36 pt-20 sm:pb-40 lg:pb-44 lg:pt-28">
         <Image src="/images/exteriors/modern-apartment-building.jpg" alt="" aria-hidden fill sizes="100vw" className="-z-10 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/70 to-charcoal/90" aria-hidden />
