@@ -6,7 +6,6 @@ import { Info, Phone, SearchX, X } from "lucide-react";
 import { CategoryTiles } from "./PropertyCategories";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { links, site, whatsappLink } from "@/lib/site";
-import SearchPanel from "./SearchPanel";
 import PropertyCard from "./PropertyCard";
 import EnquiryForm from "./EnquiryForm";
 import { budgetLabel, categoryLabels, commercialCategories, filterProperties, properties, purposeOptions, type Category, type Filters } from "@/lib/properties";
@@ -71,15 +70,14 @@ export default function PropertyResults() {
         <h1 className="mt-5 text-[2.6rem] leading-[1.04] text-charcoal sm:text-6xl">{title}</h1>
         <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-charcoal/80">
           {hasInventory
-            ? "Refine by purpose, type, location and budget. Can't find it here? Send us your requirement and we'll share current options."
+            ? "Browse by property type. Can't find what you need? Send us your requirement and we'll share current options."
             : "Our available properties change constantly and many are shared privately, so we match options to your requirement. Choose what you're looking for and send us the details."}
         </p>
 
         {!hasInventory && (
           <>
             <div className="mt-12"><CategoryTiles active={activeTile} compact /></div>
-            <div className="mt-6"><SearchPanel variant="page" initial={filters} onSearch={apply} /></div>
-            <div id="results" className="mt-12 grid scroll-mt-28 gap-10 rounded-[28px] bg-white/55 p-6 ring-1 ring-charcoal/10 sm:p-10 lg:grid-cols-5">
+            <div id="results" className="mt-10 grid scroll-mt-28 gap-10 rounded-[28px] bg-white/55 p-6 ring-1 ring-charcoal/10 sm:p-10 lg:grid-cols-5">
               <div className="lg:col-span-2">
                 <p className="label text-charcoal/80">Your requirement</p>
                 <h2 className="mt-4 text-[2.1rem] leading-tight text-charcoal">Tell us what you need. We&apos;ll find the options.</h2>
@@ -104,7 +102,7 @@ export default function PropertyResults() {
         )}
 
         {hasInventory && (<>
-        <div className="mt-10"><SearchPanel variant="page" initial={filters} onSearch={apply} /></div>
+        <div className="mt-10"><CategoryTiles active={activeTile} compact /></div>
 
         <div id="results" className="scroll-mt-28 pt-12">
           <div className="flex flex-wrap items-center gap-3">
@@ -140,9 +138,9 @@ export default function PropertyResults() {
             <div className="mt-10 grid gap-10 rounded-[28px] bg-white/55 p-6 ring-1 ring-charcoal/10 sm:p-10 lg:grid-cols-5">
               <div className="lg:col-span-2">
                 <SearchX className="h-12 w-12 text-teal" aria-hidden />
-                <h2 className="mt-5 text-[2rem] leading-tight text-charcoal">No listings match this search yet.</h2>
-                <p className="mt-3 text-[15.5px] leading-relaxed text-charcoal/80">Many properties are shared privately and never listed online. Send us this requirement — your search has been filled in — and our team will come back with suitable options.</p>
-                <button onClick={() => apply({})} className="btn-outline mt-7">Reset search</button>
+                <h2 className="mt-5 text-[2rem] leading-tight text-charcoal">No listings in this category right now.</h2>
+                <p className="mt-3 text-[15.5px] leading-relaxed text-charcoal/80">Many properties are shared privately and never listed online. Send us your requirement — your choices are filled in — and our team will come back with suitable options.</p>
+                <button onClick={() => apply({})} className="btn-outline mt-7">Show all properties</button>
               </div>
               <div className="lg:col-span-3"><EnquiryForm defaults={enquiryDefaults} idPrefix="search-enq" /></div>
             </div>

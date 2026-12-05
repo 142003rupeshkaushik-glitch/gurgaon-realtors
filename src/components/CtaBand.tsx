@@ -18,7 +18,7 @@ export default function CtaBand() {
             <h2 id="cta-title" className="mt-6 text-[2.5rem] leading-[1.04] text-ivory sm:text-6xl lg:text-[4.2rem]">Your Next Property Could Be One Conversation Away.</h2>
             <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-ivory/75">Tell us what you are looking for. Our team will help you explore suitable property opportunities in Gurugram.</p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <Link href="/#search" className="btn-primary group">Find Your Property <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
+              <Link href="/#properties" className="btn-primary group">Find Your Property <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></Link>
               <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline-light"><WhatsAppIcon className="h-4 w-4" /> Talk to Our Team</a>
             </div>
           </Reveal>

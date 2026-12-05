@@ -14,7 +14,7 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section ref={ref} aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-charcoal pb-44 pt-32 sm:pb-48 lg:min-h-[860px] lg:pb-56">
+    <section ref={ref} aria-label="Introduction" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-charcoal pb-20 pt-32 sm:pb-24 lg:min-h-[820px] lg:pb-28">
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <motion.div initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 2.8, ease }} className="absolute inset-0">
           <Image
@@ -51,7 +51,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 1.05, ease }} className="mt-10 flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <a href="#search" className="btn-primary group">
+          <a href="#properties" className="btn-primary group">
             Explore Properties <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden />
           </a>
           <a href={whatsappLink("Hello Gurgaon Realtors, I would like to talk to your property experts.")} target="_blank" rel="noopener noreferrer" className="btn-outline-light">

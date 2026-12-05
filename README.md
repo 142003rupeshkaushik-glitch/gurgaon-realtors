@@ -51,9 +51,9 @@ Proprietor name is not displayed anywhere.
 `properties` in `src/lib/properties.ts` is **empty on purpose**. No prices, sizes or photos are shown for properties that don't exist. While it is empty:
 
 - The home page shows **property-type tiles**: Independent Houses, Residential Plots, Apartments, Builder Floors and Commercial Properties.
-- Tiles, nav links (Buy / Rent / Commercial), location cards and the search panel open `/properties`. There the visitor's choices are filled into an enquiry form, with WhatsApp and call options.
+- Tiles, nav links (Buy / Rent / Commercial) and location cards open `/properties`, where the visitor's choices are filled into an enquiry form, with WhatsApp and call options. There is no property search, because there is no listings database to search.
 
-To publish real inventory, add entries to `properties` (there's a commented example in the file) with the client's own photos in `public/images/properties/`. Listing cards, filters, detail pages and sitemap entries then switch on automatically.
+To publish real inventory, add entries to `properties` (there's a commented example in the file) with the client's own photos in `public/images/properties/`. Listing cards, detail pages and sitemap entries then switch on automatically.
 
 ### Testimonials
 
