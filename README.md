@@ -48,9 +48,12 @@ Proprietor name is not displayed anywhere.
 
 ### Listings
 
-`src/lib/properties.ts` currently holds **9 sample listings** (`isSample: true`). They show how listings are presented and are clearly labelled on the site: "Sample listing" badges, "Price on request", approximate areas, illustrative photos and `noindex` detail pages. Nothing is presented as real inventory, and no real projects (Godrej, M3M, DLF…) are named.
+`properties` in `src/lib/properties.ts` is **empty on purpose**. No prices, sizes or photos are shown for properties that don't exist. While it is empty:
 
-To publish real inventory, add entries with `isSample: false` and the client's own photos in `public/images/properties/`, then delete the samples. Real listings appear automatically in search, filters, the featured grid, detail pages and the sitemap.
+- The home page shows **property-type tiles**: Independent Houses, Residential Plots, Apartments, Builder Floors and Commercial Properties.
+- Tiles, nav links (Buy / Rent / Commercial), location cards and the search panel open `/properties`. There the visitor's choices are filled into an enquiry form, with WhatsApp and call options.
+
+To publish real inventory, add entries to `properties` (there's a commented example in the file) with the client's own photos in `public/images/properties/`. Listing cards, filters, detail pages and sitemap entries then switch on automatically.
 
 ### Testimonials
 

@@ -12,6 +12,7 @@ export type Category =
   | "apartment"
   | "villa"
   | "independent-house"
+  | "builder-floor"
   | "plot"
   | "pg"
   | "shop"
@@ -43,6 +44,7 @@ export const categoryLabels: Record<Category, string> = {
   apartment: "Apartment",
   villa: "Villa",
   "independent-house": "Independent House",
+  "builder-floor": "Builder Floor",
   plot: "Residential Plot",
   pg: "PG / Hostel",
   shop: "Commercial Shop",
@@ -64,6 +66,7 @@ export const typeOptions = [
   { value: "apartment", label: "Apartment" },
   { value: "villa", label: "Villa" },
   { value: "independent-house", label: "Independent House" },
+  { value: "builder-floor", label: "Builder Floor" },
   { value: "plot", label: "Residential Plot" },
   { value: "pg", label: "PG / Hostel" },
   { value: "shop", label: "Commercial Shop" },
@@ -146,210 +149,30 @@ export function filterProperties(list: Property[], f: Filters) {
   });
 }
 
-const img = (src: string, alt: string) => ({ src: `/images/${src}.jpg`, alt });
-
-export const properties: Property[] = [
-  {
-    id: "sample-3bhk-apartment-sohna-road",
-    name: "Contemporary 3 BHK Residence",
-    location: "Sohna Road",
-    category: "apartment",
-    purpose: "buy",
-    price: null,
-    priceUnit: "total",
-    areaSqft: 1850,
-    bhk: 3,
-    description:
-      "A light-filled family apartment in a modern high-rise with balconies, open living spaces and everyday conveniences close by.",
-    images: [
-      img("exteriors/modern-apartment-building", "Modern white apartment building with glass balconies"),
-      img("interiors/open-living-wood-wall", "Open-plan living room with wooden feature wall"),
-      img("interiors/white-kitchen", "Bright modular kitchen with breakfast counter"),
-    ],
-    amenities: ["Covered parking", "Power backup", "Clubhouse", "24×7 security", "Lift"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-  {
-    id: "sample-luxury-villa-golf-course-extension",
-    name: "Modern Luxury Villa",
-    location: "Golf Course Extension Road",
-    category: "villa",
-    purpose: "buy",
-    price: null,
-    priceUnit: "total",
-    areaSqft: 5200,
-    bhk: 5,
-    description:
-      "An architect-designed independent villa with a private pool, double-height living and landscaped outdoor spaces.",
-    images: [
-      img("exteriors/luxury-villa-pool", "Contemporary white villa with a private swimming pool"),
-      img("interiors/living-room-glass-doors", "Living room opening onto a garden through glass doors"),
-      img("interiors/bedroom-upholstered", "Master bedroom with upholstered bed and pendant lights"),
-    ],
-    amenities: ["Private pool", "Landscaped garden", "Home office", "Servant quarters", "4-car parking"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-  {
-    id: "sample-2bhk-furnished-golf-course-road",
-    name: "Furnished 2 BHK Apartment",
-    location: "Golf Course Road",
-    category: "apartment",
-    purpose: "rent",
-    price: null,
-    priceUnit: "per-month",
-    areaSqft: 1350,
-    bhk: 2,
-    description:
-      "A move-in-ready furnished apartment with calm, neutral interiors, suited to working professionals and small families.",
-    images: [
-      img("interiors/living-room-grey-sofa", "Furnished living room with grey sofa and large windows"),
-      img("interiors/dining-room-green-chairs", "Dining area with green upholstered chairs"),
-      img("interiors/bedroom-grey", "Bedroom with grey bedding and garden view"),
-    ],
-    amenities: ["Fully furnished", "Air conditioning", "Gym", "Swimming pool", "Power backup"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-  {
-    id: "sample-residential-plot-sector-65-71",
-    name: "Residential Plot",
-    location: "Sector 65–71",
-    category: "plot",
-    purpose: "buy",
-    price: null,
-    priceUnit: "total",
-    areaSqft: null,
-    areaLabel: "Plot size on request",
-    bhk: null,
-    description:
-      "Land within a planned residential plotted development, ready for you to design and build the home you want.",
-    images: [
-      img("properties/open-land-plot", "Open land at sunrise"),
-      img("exteriors/modern-house-garden", "Illustration of a modern home built on a residential plot"),
-      img("exteriors/modern-house-facade", "Contemporary house facade with landscaped entrance"),
-    ],
-    amenities: ["Gated community", "Wide internal roads", "Parks and green areas", "Water and power supply"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-  {
-    id: "sample-retail-shop-sohna-road",
-    name: "High-Street Retail Shop",
-    location: "Sohna Road",
-    category: "shop",
-    purpose: "lease",
-    price: null,
-    priceUnit: "per-month",
-    areaSqft: 650,
-    bhk: null,
-    description:
-      "A ground-floor retail unit with frontage and footfall, suited to fashion, lifestyle and service brands.",
-    images: [
-      img("commercial/retail-store-interior", "Retail store interior with clothing displays"),
-      img("commercial/bright-workspace", "Bright commercial interior with large windows"),
-      img("commercial/office-desk-view", "Workspace overlooking the city"),
-    ],
-    amenities: ["Road frontage", "Visitor parking", "Power backup", "Glass facade"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-  {
-    id: "sample-office-space-golf-course-extension",
-    name: "Ready Office Space",
-    location: "Golf Course Extension Road",
-    category: "office",
-    purpose: "lease",
-    price: null,
-    priceUnit: "per-month",
-    areaSqft: 2400,
-    bhk: null,
-    description:
-      "A furnished, plug-and-play office floor with natural light, meeting areas and room for a growing team.",
-    images: [
-      img("commercial/open-plan-office", "Open-plan office with floor-to-ceiling windows"),
-      img("commercial/office-corridor", "Office corridor with glass partitions"),
-      img("commercial/lounge-workspace", "Lounge-style breakout area in an office"),
-    ],
-    amenities: ["Furnished", "Conference room", "Pantry", "Power backup", "Dedicated parking"],
-    availability: "on-request",
-    featured: false,
-    isSample: true,
-  },
-  {
-    id: "sample-independent-house-dlf-city",
-    name: "Independent House",
-    location: "DLF City",
-    category: "independent-house",
-    purpose: "buy",
-    price: null,
-    priceUnit: "total",
-    areaSqft: 3600,
-    bhk: 4,
-    description:
-      "A modern independent home with a private garden, generous living spaces and a quiet, established neighbourhood setting.",
-    images: [
-      img("exteriors/contemporary-house-evening", "Contemporary house with warm lights at dusk"),
-      img("interiors/living-room-neutral", "Neutral living room with low wooden table"),
-      img("interiors/bathroom-modern", "Modern bathroom with freestanding bathtub"),
-    ],
-    amenities: ["Private garden", "Terrace", "Modular kitchen", "Car parking"],
-    availability: "on-request",
-    featured: false,
-    isSample: true,
-  },
-  {
-    id: "sample-pg-room-sector-48",
-    name: "Serviced PG Room",
-    location: "Sector 48",
-    category: "pg",
-    purpose: "rent",
-    price: null,
-    priceUnit: "per-month",
-    areaSqft: null,
-    areaLabel: "Single & twin sharing",
-    bhk: null,
-    description:
-      "Comfortable serviced accommodation for students and working professionals, close to offices and Sohna Road.",
-    images: [
-      img("interiors/serviced-bedroom", "Neat serviced bedroom with a large window"),
-      img("interiors/bedroom-glass-wall", "Bedroom with a glass wall and natural light"),
-      img("interiors/bedroom-classic", "Bedroom with an upholstered headboard and bedside lamps"),
-    ],
-    amenities: ["Meals available", "Wi-Fi", "Housekeeping", "Laundry", "Security"],
-    availability: "on-request",
-    featured: false,
-    isSample: true,
-  },
-  {
-    id: "sample-3bhk-rental-central-park",
-    name: "Spacious 3 BHK Rental",
-    location: "Central Park",
-    category: "apartment",
-    purpose: "rent",
-    price: null,
-    priceUnit: "per-month",
-    areaSqft: 2100,
-    bhk: 3,
-    description:
-      "A generous apartment in a landscaped community, with bright interiors, a modern kitchen and resort-style amenities.",
-    images: [
-      img("interiors/bright-living-dining", "Bright living and dining room with lounge chairs"),
-      img("interiors/kitchen-island", "Kitchen with a white island and bar stools"),
-      img("interiors/living-room-grey", "Living room with grey sofas and a rug"),
-    ],
-    amenities: ["Clubhouse", "Swimming pool", "Landscaped greens", "Gym", "24×7 security"],
-    availability: "on-request",
-    featured: true,
-    isSample: true,
-  },
-];
+/**
+ * Live listings. Empty until the client supplies real, verified properties —
+ * the site then shows category tiles and captures requirements as enquiries.
+ *
+ * Example entry:
+ * {
+ *   id: "3bhk-apartment-sector-48",
+ *   name: "3 BHK Apartment",
+ *   location: "Sector 48",
+ *   category: "apartment",
+ *   purpose: "buy",
+ *   price: 18500000,
+ *   priceUnit: "total",
+ *   areaSqft: 1850,
+ *   bhk: 3,
+ *   description: "…",
+ *   images: [{ src: "/images/properties/3bhk-sector-48-1.jpg", alt: "…" }],
+ *   amenities: ["Covered parking", "Power backup"],
+ *   availability: "available",
+ *   featured: true,
+ *   isSample: false,
+ * },
+ */
+export const properties: Property[] = [];
 
 export function propertyEnquiryMessage(p: Property) {
   return `Hello Gurgaon Realtors, I am interested in "${p.name}" (${categoryLabels[p.category]}, ${p.location}) on your website. Please share current availability and details. Ref: ${p.id}`;

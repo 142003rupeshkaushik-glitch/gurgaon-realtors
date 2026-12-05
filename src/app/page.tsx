@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import SearchPanel from "@/components/SearchPanel";
-import FeaturedProperties from "@/components/FeaturedProperties";
+import PropertyCategories from "@/components/PropertyCategories";
 import Services from "@/components/Services";
 import About from "@/components/About";
 import Areas from "@/components/Areas";
@@ -19,7 +19,7 @@ export default function HomePage() {
           <SearchPanel />
         </Reveal>
       </div>
-      <FeaturedProperties />
+      <PropertyCategories />
       <Services />
       <About />
       <Areas />
