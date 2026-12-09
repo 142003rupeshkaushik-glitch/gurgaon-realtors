@@ -1,0 +1,5 @@
+User-Agent: *
+Disallow: /
+
+Host: https://142003rupeshkaushik-glitch.github.io/gurgaon-realtors
+Sitemap: https://142003rupeshkaushik-glitch.github.io/gurgaon-realtors/sitemap.xml
