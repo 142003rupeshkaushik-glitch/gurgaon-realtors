@@ -4,22 +4,29 @@ The website for **Gurgaon Realtors** (JMD Galleria Mall, Sohna Road, Sector 48, 
 
 Built with Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion and Lucide icons.
 
+The site is a **fully static website**. `npm run build` produces a folder of plain HTML, CSS, JS and images that runs on any ordinary web hosting (cPanel, hPanel, Plesk, etc.). No Node.js server is needed.
+
 ## Run locally
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm start   # production build
 ```
 
-## Deploy to Vercel
+## Build the website for upload
 
-1. Push this folder to a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import the repository. The framework is detected automatically.
-3. Add environment variables (Project → Settings → Environment Variables):
-   - `FORMSPREE_FORM_ID`: the ID of a [Formspree](https://formspree.io) form. Without it the enquiry form does **not** pretend to send. It tells the visitor that online enquiries are being set up and offers WhatsApp/call with their details filled in.
-   - `NEXT_PUBLIC_SITE_URL`: the public URL, e.g. `https://www.gurgaonrealtors.in`. It is used for canonical links, the sitemap and Open Graph.
-4. To connect the client's domain, go to Project → Settings → Domains, add the domain, and set the DNS records Vercel shows.
+1. Copy `.env.example` to `.env.local` and fill in:
+   - `NEXT_PUBLIC_SITE_URL`: the live address, e.g. `https://www.gurgaonrealtors.in`. The build refuses to run without it, because it's used for canonical links, the sitemap and link previews.
+   - `NEXT_PUBLIC_FORMSPREE_FORM_ID`: the ID of a [Formspree](https://formspree.io) form owned by the client's email. It's safe to be public, because Formspree form IDs are meant to be used from the browser. Without it the enquiry form does **not** pretend to send. It says online enquiries are being set up and offers WhatsApp/call with the visitor's details filled in.
+2. Run `npm run build`. The finished website is in the **`out/`** folder, including a hidden `.htaccess` file.
+
+## Upload to hosting
+
+1. In the hosting control panel, open **File Manager → `public_html`** (the domain's web root). Delete the hosting company's default `index.html` or `default.php` if there is one.
+2. Upload the **contents** of `out/`, not the folder itself. Zipping the contents, uploading the zip and using **Extract** is quickest. Make sure `.htaccess` is included, since some file managers hide dot-files.
+3. Turn on the host's free **SSL certificate** for the domain.
+
+`.htaccess` forces HTTPS, redirects the bare domain to `www.` (to prefer the bare domain instead, swap the commented rule), serves `404.html` for missing pages, and sets browser caching. Each update is just another build and upload of `out/`.
 
 ## Where things live
 
@@ -28,10 +35,11 @@ npm run build && npm start   # production build
 | Business details, phone, address, nav links, Google reviews | `src/lib/site.ts` |
 | Property listings (add / edit / remove) | `src/lib/properties.ts` |
 | Enquiry validation (Indian phone format) | `src/lib/enquiry.ts` |
-| Enquiry server endpoint (Formspree, honeypot, rate limit) | `src/app/api/enquiry/route.ts` |
+| Enquiry form (sends to Formspree, honeypot spam trap) | `src/components/EnquiryForm.tsx` |
+| Hosting rules (HTTPS, www, 404, caching) | `public/.htaccess` |
 | Page sections | `src/components/*` |
 | Brand assets (from client Logo 11) | `public/brand/` |
-| Photographs + licence manifest | `public/images/`, `IMAGE_CREDITS.md` |
+| Photographs (pre-optimised WebP) + licence manifest | `public/images/`, `IMAGE_CREDITS.md` |
 
 ### Facts awaiting client confirmation
 

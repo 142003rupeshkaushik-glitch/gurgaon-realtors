@@ -23,7 +23,7 @@ export default function Services() {
           <div className="lg:sticky lg:top-32">
             <SectionHeading eyebrow="Our Services" title={<span id="services-title">Real Estate Solutions, Made Simpler.</span>} intro="One local team for buying, selling, renting and leasing — with guidance on the paperwork in between." />
             <Reveal delay={0.1} className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[16/11] lg:aspect-[4/5]">
-              <Image src="/images/exteriors/villa-white-pool.jpg" alt="Contemporary white villa with a swimming pool and garden" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+              <Image src="/images/exteriors/villa-white-pool.webp" alt="Contemporary white villa with a swimming pool and garden" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-ivory/90 p-5 backdrop-blur">
                 <p className="font-serif text-[1.35rem] leading-snug text-charcoal">Homes, plots and commercial spaces — under one roof.</p>
               </div>

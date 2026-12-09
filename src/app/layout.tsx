@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/images/hero/hero-residential-towers-dusk.jpg", width: 2400, height: 1600, alt: "Residential towers at dusk" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Gurgaon Realtors — residential towers at dusk" }],
   },
-  twitter: { card: "summary_large_image", title, description: site.description, images: ["/images/hero/hero-residential-towers-dusk.jpg"] },
+  twitter: { card: "summary_large_image", title, description: site.description, images: ["/og-image.jpg"] },
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/favicon.png", type: "image/png" }],
     apple: "/brand/apple-touch-icon.png",
@@ -52,7 +52,7 @@ const jsonLd = {
   slogan: site.tagline,
   url: site.url,
   logo: `${site.url}/brand/logo-full.png`,
-  image: `${site.url}/images/hero/hero-residential-towers-dusk.jpg`,
+  image: `${site.url}/og-image.jpg`,
   telephone: site.phoneE164,
   address: {
     "@type": "PostalAddress",

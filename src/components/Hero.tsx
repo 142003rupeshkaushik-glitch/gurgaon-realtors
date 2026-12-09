@@ -18,7 +18,7 @@ export default function Hero() {
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <motion.div initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 2.8, ease }} className="absolute inset-0">
           <Image
-            src="/images/hero/hero-residential-towers-dusk.jpg"
+            src="/images/hero/hero-residential-towers-dusk.webp"
             alt="Premium residential towers with lit windows overlooking a pool at dusk"
             fill
             priority

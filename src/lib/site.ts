@@ -9,7 +9,7 @@ export const site = {
   name: "Gurgaon Realtors",
   legalName: "GURGAON REALTORS",
   tagline: "We Build Your Dream.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://gurgaonrealtors.vercel.app",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   description:
     "Gurgaon Realtors is a real estate agency on Sohna Road, Gurugram, helping you buy, sell, rent and lease apartments, villas, plots and commercial property across Gurugram.",
 

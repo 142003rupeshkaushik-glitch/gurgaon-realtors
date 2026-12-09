@@ -11,8 +11,12 @@ import { links, site, whatsappLink } from "@/lib/site";
 
 type Params = { params: Promise<{ id: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return properties.map((p) => ({ id: p.id }));
+  // A static export needs at least one path; with no listings yet, emit a
+  // placeholder that resolves to the 404 page.
+  return properties.length ? properties.map((p) => ({ id: p.id })) : [{ id: "coming-soon" }];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

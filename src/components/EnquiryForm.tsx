@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Phone, Send } from "lucide-react";
 import clsx from "clsx";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { requirementOptions, validateEnquiry, type EnquiryInput } from "@/lib/enquiry";
+import { normalizeIndianPhone, requirementOptions, validateEnquiry, type EnquiryInput } from "@/lib/enquiry";
 import { buyBudgets, locations, rentBudgets } from "@/lib/properties";
 import { links, site, whatsappLink } from "@/lib/site";
 
@@ -83,20 +83,34 @@ export default function EnquiryForm({ defaults, idPrefix = "enq" }: { defaults?:
       document.getElementById(id(first))?.focus();
       return;
     }
+    // Spam traps: hidden honeypot filled in, or submitted implausibly fast.
+    // Show success so bots get no signal, but send nothing.
+    if (honeypot.current?.value || Date.now() - started.current < 2500) return setStatus("success");
+
+    const formId = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID;
+    if (!formId) return setStatus("not_configured");
+
     setStatus("submitting");
     try {
-      const res = await fetch("/api/enquiry", {
+      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(formId)}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...v, website: honeypot.current?.value ?? "", elapsedMs: Date.now() - started.current }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: v.name.trim(),
+          phone: normalizeIndianPhone(v.phone),
+          email: v.email?.trim() || undefined,
+          _replyto: v.email?.trim() || undefined,
+          requirement: v.requirement,
+          location: v.location || "—",
+          budget: v.budget || "—",
+          message: v.message?.trim() || "—",
+          property_reference: v.propertyRef || "—",
+          page: window.location.href,
+          _subject: `New website enquiry: ${v.requirement} — ${v.name.trim()}`,
+          _gotcha: "",
+        }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) return setStatus("success");
-      if (data.error === "validation" && data.errors) {
-        setErrors(data.errors);
-        return setStatus("idle");
-      }
-      setStatus(data.error === "not_configured" ? "not_configured" : "error");
+      setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");
     }

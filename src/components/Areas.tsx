@@ -49,7 +49,7 @@ export default function Areas() {
             >
               <Link href={hrefFor(a)} className="group relative block h-full overflow-hidden rounded-[22px]">
                 <Image
-                  src={`/images/locations/${a.img}.jpg`}
+                  src={`/images/locations/${a.img}.webp`}
                   alt={`Illustrative residential architecture — ${a.name}`}
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}

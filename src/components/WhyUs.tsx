@@ -18,7 +18,7 @@ export default function WhyUs() {
         <SectionHeading eyebrow="Why Choose Us" title={<span id="why-title">More Than Property. A Better Experience.</span>} />
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="relative min-h-[340px] overflow-hidden rounded-[28px] lg:col-span-5 lg:min-h-0">
-            <Image src="/images/exteriors/house-garden-tree.jpg" alt="Modern home surrounded by a mature garden" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            <Image src="/images/exteriors/house-garden-tree.webp" alt="Modern home surrounded by a mature garden" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             {site.verified.defenceFamilies && (
               <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-ivory/90 px-4 py-2 text-[13px] font-semibold text-charcoal backdrop-blur">
                 <ShieldCheck className="h-4 w-4 text-teal" aria-hidden /> Trusted by Defence Families
