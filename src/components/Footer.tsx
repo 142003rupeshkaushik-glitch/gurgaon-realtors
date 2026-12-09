@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, MapPin, Clock } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { fullAddress, links, navLinks, site, whatsappLink } from "@/lib/site";
+import { fullAddress, links, navLinks, site, whatsappLink, asset } from "@/lib/site";
 
 const services = [
   { label: "Buying", href: "/properties?purpose=buy" },
@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" aria-label="Gurgaon Realtors — home" className="relative block h-[150px] w-[215px]">
-              <Image src="/brand/logo-full-light.png" alt="Gurgaon Realtors — We Build Your Dream" fill sizes="215px" className="object-contain object-left" />
+              <Image src={asset("/brand/logo-full-light.png")} alt="Gurgaon Realtors — We Build Your Dream" fill sizes="215px" className="object-contain object-left" />
             </Link>
             <p className="mt-7 max-w-xs text-[15px] leading-relaxed text-ivory/65">
               Your local real estate partner for homes, plots and commercial spaces across Gurugram.

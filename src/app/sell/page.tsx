@@ -5,7 +5,7 @@ import { Phone } from "lucide-react";
 import SellForm from "@/components/SellForm";
 import Reveal from "@/components/Reveal";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import { links, site, whatsappLink } from "@/lib/site";
+import { links, site, whatsappLink, asset } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sell Your Property in Gurugram",
@@ -24,7 +24,7 @@ export default function SellPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-charcoal pb-20 pt-36 lg:pb-28 lg:pt-48">
-        <Image src="/images/interiors/living-room-staircase.webp" alt="Bright living room with a floating staircase" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
+        <Image src={asset("/images/interiors/living-room-staircase.webp")} alt="Bright living room with a floating staircase" fill priority sizes="100vw" className="-z-10 object-cover opacity-40" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/30" aria-hidden />
         <div className="container-site">
           <p className="label flex items-center gap-3 text-teal"><span className="h-px w-8 bg-orange" aria-hidden />Sell with Gurgaon Realtors</p>

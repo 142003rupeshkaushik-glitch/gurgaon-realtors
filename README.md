@@ -20,6 +20,10 @@ npm run dev        # http://localhost:3000
    - `NEXT_PUBLIC_FORMSPREE_FORM_ID`: the ID of a [Formspree](https://formspree.io) form owned by the client's email. It's safe to be public, because Formspree form IDs are meant to be used from the browser. Without it the enquiry form does **not** pretend to send. It says online enquiries are being set up and offers WhatsApp/call with the visitor's details filled in.
 2. Run `npm run build`. The finished website is in the **`out/`** folder, including a hidden `.htaccess` file.
 
+## Preview link (GitHub Pages)
+
+`npm run build:preview` builds a copy for `https://142003rupeshkaushik-glitch.github.io/gurgaon-realtors/`, served from the `gh-pages` branch. The preview is marked `noindex`, so it won't compete with the real domain in Google.
+
 ## Upload to hosting
 
 1. In the hosting control panel, open **File Manager → `public_html`** (the domain's web root). Delete the hosting company's default `index.html` or `default.php` if there is one.

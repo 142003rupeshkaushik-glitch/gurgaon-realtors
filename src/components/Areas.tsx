@@ -5,6 +5,7 @@ import clsx from "clsx";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
 import { locations } from "@/lib/properties";
+import { asset } from "@/lib/site";
 
 const areas = [
   { name: "Sohna Road", img: "apartment-balconies", note: "Our home base" },
@@ -49,7 +50,7 @@ export default function Areas() {
             >
               <Link href={hrefFor(a)} className="group relative block h-full overflow-hidden rounded-[22px]">
                 <Image
-                  src={`/images/locations/${a.img}.webp`}
+                  src={asset(`/images/locations/${a.img}.webp`)}
                   alt={`Illustrative residential architecture — ${a.name}`}
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}

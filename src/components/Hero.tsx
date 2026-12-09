@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowDown, MapPin, Star } from "lucide-react";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, asset } from "@/lib/site";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -18,7 +18,7 @@ export default function Hero() {
       <motion.div style={{ y }} className="absolute inset-0 -z-10">
         <motion.div initial={{ scale: 1.14 }} animate={{ scale: 1 }} transition={{ duration: 2.8, ease }} className="absolute inset-0">
           <Image
-            src="/images/hero/hero-residential-towers-dusk.webp"
+            src={asset("/images/hero/hero-residential-towers-dusk.webp")}
             alt="Premium residential towers with lit windows overlooking a pool at dusk"
             fill
             priority

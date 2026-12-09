@@ -3,13 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 import WhatsAppIcon from "./WhatsAppIcon";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink, asset } from "@/lib/site";
 
 export default function CtaBand() {
   return (
     <section aria-labelledby="cta-title" className="px-3 sm:px-5">
       <div className="relative isolate mx-auto max-w-[1500px] overflow-hidden rounded-[32px] bg-charcoal">
-        <Image src="/images/exteriors/villa-dusk-pool.webp" alt="" aria-hidden fill sizes="100vw" className="-z-10 object-cover opacity-45" />
+        <Image src={asset("/images/exteriors/villa-dusk-pool.webp")} alt="" aria-hidden fill sizes="100vw" className="-z-10 object-cover opacity-45" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/30" aria-hidden />
         <div className="absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full border-[28px] border-teal/30" aria-hidden />
         <div className="container-site py-20 sm:py-28 lg:py-32">

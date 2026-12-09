@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Compass, MessagesSquare, HeartHandshake } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import Reveal from "./Reveal";
-import { site } from "@/lib/site";
+import { site, asset } from "@/lib/site";
 
 const points = [
   { icon: Compass, title: "Local Market Understanding", text: "Day-to-day knowledge of Gurugram's key residential and commercial corridors." },
@@ -17,10 +17,10 @@ export default function About() {
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
         <Reveal className="relative lg:col-span-6">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Image src="/images/about/living-room-warm.webp" alt="Warm, contemporary living room with soft lighting" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image src={asset("/images/about/living-room-warm.webp")} alt="Warm, contemporary living room with soft lighting" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="absolute -bottom-8 right-4 hidden w-56 rounded-[22px] bg-charcoal p-6 text-ivory shadow-2xl sm:block lg:-right-8">
-            <Image src="/brand/logo-symbol-light.png" alt="" aria-hidden width={88} height={50} className="h-auto w-20" />
+            <Image src={asset("/brand/logo-symbol-light.png")} alt="" aria-hidden width={88} height={50} className="h-auto w-20" />
             <p className="mt-4 font-serif text-[1.25rem] leading-snug">Modern real estate. Timeless trust.</p>
           </div>
         </Reveal>

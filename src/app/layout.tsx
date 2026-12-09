@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, Manrope } from "next/font/google";
 import "./globals.css";
-import { site, fullAddress } from "@/lib/site";
+import { site, fullAddress, asset, isPreview } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     "Golf Course Extension Road property",
   ],
   alternates: { canonical: "/" },
+  ...(isPreview ? { robots: { index: false, follow: false } } : {}),
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -33,14 +34,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Gurgaon Realtors — residential towers at dusk" }],
+    images: [{ url: asset("/og-image.jpg"), width: 1200, height: 630, alt: "Gurgaon Realtors — residential towers at dusk" }],
   },
-  twitter: { card: "summary_large_image", title, description: site.description, images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", title, description: site.description, images: [asset("/og-image.jpg")] },
   icons: {
-    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/favicon.png", type: "image/png" }],
-    apple: "/brand/apple-touch-icon.png",
+    icon: [{ url: asset("/favicon.ico"), sizes: "any" }, { url: asset("/brand/favicon.png"), type: "image/png" }],
+    apple: asset("/brand/apple-touch-icon.png"),
   },
-  manifest: "/manifest.webmanifest",
+  manifest: asset("/manifest.webmanifest"),
 };
 
 export const viewport: Viewport = { themeColor: "#303841", width: "device-width", initialScale: 1 };

@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X, ArrowRight } from "lucide-react";
 import clsx from "clsx";
-import { navLinks, site, links, whatsappLink } from "@/lib/site";
+import { navLinks, site, links, whatsappLink, asset } from "@/lib/site";
 
 function useActiveSection(enabled: boolean) {
   const [active, setActive] = useState<string>("");
@@ -77,8 +77,8 @@ function NavInner() {
     >
       <nav aria-label="Main" className="container-site flex h-[76px] items-center justify-between gap-6 lg:h-[84px]">
         <Link href="/" aria-label="Gurgaon Realtors — home" className="relative block h-10 w-[190px] shrink-0 sm:h-11 sm:w-[210px]">
-          <Image src="/brand/logo-nav.png" alt="Gurgaon Realtors" fill priority sizes="210px" className={clsx("object-contain object-left transition-opacity duration-500", solid ? "opacity-100" : "opacity-0")} />
-          <Image src="/brand/logo-nav-light.png" alt="" aria-hidden fill priority sizes="210px" className={clsx("object-contain object-left transition-opacity duration-500", solid ? "opacity-0" : "opacity-100")} />
+          <Image src={asset("/brand/logo-nav.png")} alt="Gurgaon Realtors" fill priority sizes="210px" className={clsx("object-contain object-left transition-opacity duration-500", solid ? "opacity-100" : "opacity-0")} />
+          <Image src={asset("/brand/logo-nav-light.png")} alt="" aria-hidden fill priority sizes="210px" className={clsx("object-contain object-left transition-opacity duration-500", solid ? "opacity-0" : "opacity-100")} />
         </Link>
 
         <ul className="hidden items-center gap-1 xl:flex">

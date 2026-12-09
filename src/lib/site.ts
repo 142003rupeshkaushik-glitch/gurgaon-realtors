@@ -5,6 +5,13 @@
  * They live behind the flags in `verified` and stay hidden until the client
  * confirms them. Flip a flag to `true` once the fact is confirmed.
  */
+/** Sub-path the site is served from ("" on its own domain; "/gurgaon-realtors" on a GitHub Pages preview). */
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+/** Prefix a file in /public with the base path. */
+export const asset = (path: string) => `${basePath}${path}`;
+/** Preview builds are hidden from search engines. */
+export const isPreview = process.env.NEXT_PUBLIC_PREVIEW === "1";
+
 export const site = {
   name: "Gurgaon Realtors",
   legalName: "GURGAON REALTORS",
